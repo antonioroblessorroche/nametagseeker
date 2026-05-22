@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: CSGO Market API
+  version: 1.0.0
+  description: API for retrieving Steam Market links for CSGO weapons and extracting nametags.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/urls:
+    get:
+      summary: Get Market URLs for a weapon and skin
+      operationId: getUrls
+      parameters:
+        - name: weapon
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: skin
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UrlsResponse'
+        '400':
+          description: Missing parameters
+  /api/run-script:
+    post:
+      summary: Get nametags for a specific market URL
+      operationId: runScript
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunScriptRequest'
+      responses:
+        '200':
+          description: Steam market data processed with nametags
+          content:
+            text/plain:
+              schema:
+                type: string
+        '400':
+          description: Missing URL
+
+components:
+  schemas:
+    UrlsResponse:
+      type: object
+      properties:
+        urls:
+          type: array
+          items:
+            $ref: '#/components/schemas/UrlItem'
+    UrlItem:
+      type: object
+      properties:
+        state:
+          type: string
+        url:
+          type: string
+        price:
+          type: string
+        volume:
+          type: string
+    RunScriptRequest:
+      type: object
+      properties:
+        url:
+          type: string

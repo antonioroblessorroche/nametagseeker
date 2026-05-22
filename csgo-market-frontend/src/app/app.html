@@ -1,0 +1,41 @@
+<h1>NAMETAGSEEKER</h1>
+
+<div class="form-group" style="display: flex; gap: 10px; margin-bottom: 15px;">
+  <button class="btn-run" (click)="resume()" style="background-color: #28a745; flex: 1;">Reanudar Tareas Pausadas</button>
+  <button class="btn-run" (click)="cancelCurrent()" style="background-color: #dc3545; flex: 1;">Cortar Ejecución Actual</button>
+</div>
+
+<div class="form-group">
+  <label for="weapon">Arma:</label>
+  <select id="weapon" [(ngModel)]="selectedWeapon" (change)="onWeaponChange()">
+    <option value="" disabled selected>-- Selecciona un arma --</option>
+    <option *ngFor="let w of weapons" [value]="w">{{w}}</option>
+  </select>
+</div>
+
+<div class="form-group">
+  <label for="skin">Skin:</label>
+  <select id="skin" [(ngModel)]="selectedSkin" [disabled]="!selectedWeapon" (change)="loadMarketData()">
+    <option value="" disabled selected>-- Selecciona una skin --</option>
+    <option *ngFor="let s of skins" [value]="s.name" [style.color]="getRarityColor(s.rarity)">
+      {{getRarityHeart(s.rarity)}} {{s.name}} ({{s.rarity}})
+    </option>
+  </select>
+</div>
+
+<div class="result" *ngIf="loading">
+  <p>Cargando precios de Steam...</p>
+</div>
+
+<div class="result" *ngIf="message">
+  <h3 [style.color]="message.includes('!') ? 'green' : 'red'">{{message}}</h3>
+</div>
+
+<div class="result" *ngIf="results.length > 0">
+  <h3>Listados de Mercado:</h3>
+  <div class="url-item" *ngFor="let item of results">
+    <strong>{{item.state}}</strong> - Precio desde: <b>{{item.price}}</b> (Volumen: {{item.volume}})<br>
+    <a [href]="item.url" target="_blank">Ver en Steam</a><br>
+    <button class="btn-run" (click)="sendToTelegram(item)">Enviar a Telegram</button>
+  </div>
+</div>

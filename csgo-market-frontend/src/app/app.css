@@ -1,0 +1,78 @@
+body { 
+    font-family: sans-serif; 
+    max-width: 800px; 
+    margin: 40px auto; 
+    padding: 20px; 
+}
+.form-group { 
+    margin-bottom: 15px; 
+}
+label { 
+    display: block; 
+    margin-bottom: 5px; 
+    font-weight: bold;
+}
+select { 
+    width: 100%; 
+    padding: 8px; 
+    box-sizing: border-box; 
+}
+button { 
+    padding: 10px 20px; 
+    background-color: #007bff; 
+    color: white; 
+    border: none; 
+    cursor: pointer; 
+    border-radius: 4px; 
+    margin-right: 10px;
+}
+button:hover:not(:disabled) { 
+    background-color: #0056b3; 
+}
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+.btn-run { 
+    background-color: #28a745; 
+    margin-top: 10px; 
+}
+.btn-run:hover:not(:disabled) { 
+    background-color: #218838; 
+}
+.btn-copy { 
+    background-color: #6c757d; 
+    margin-top: 10px; 
+}
+.btn-copy:hover:not(:disabled) { 
+    background-color: #5a6268; 
+}
+.result { 
+    margin-top: 20px; 
+}
+.url-item { 
+    margin-bottom: 15px; 
+    padding: 15px; 
+    background-color: #f8f9fa; 
+    border: 1px solid #ddd; 
+    border-radius: 4px; 
+}
+a { 
+    color: #007bff; 
+    text-decoration: none; 
+    word-break: break-all; 
+}
+a:hover { 
+    text-decoration: underline; 
+}
+.terminal { 
+    background-color: #1e1e1e; 
+    color: #00ff00; 
+    padding: 15px; 
+    border-radius: 4px; 
+    margin-top: 10px; 
+    white-space: pre-wrap; 
+    font-family: monospace; 
+    max-height: 400px; 
+    overflow-y: auto; 
+}

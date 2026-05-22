@@ -1,0 +1,19 @@
+server:
+  port: 8092
+
+spring:
+  application:
+    name: csgo-dispatcher
+
+camel:
+  servlet:
+    mapping:
+      context-path: "/*"
+  component:
+    kafka:
+      brokers: kafka:9092
+    telegram:
+      authorization-token: 8612820320:AAExK-72tVhNja9-NjihNQ-1djUfhmggxok
+
+telegram:
+  chatId: 7219757

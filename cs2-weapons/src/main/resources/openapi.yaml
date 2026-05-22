@@ -1,0 +1,48 @@
+openapi: 3.0.3
+info:
+  title: CS2 Weapons API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8081
+paths:
+  /api/weapons:
+    get:
+      summary: Get all weapons
+      operationId: getWeapons
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+  /api/weapons/{weapon}/skins:
+    get:
+      summary: Get all skins for a weapon
+      operationId: getSkinsByWeapon
+      parameters:
+        - name: weapon
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SkinItem'
+components:
+  schemas:
+    SkinItem:
+      type: object
+      properties:
+        name:
+          type: string
+        rarity:
+          type: string

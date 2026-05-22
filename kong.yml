@@ -1,0 +1,60 @@
+_format_version: "3.0"
+services:
+  - name: market-service
+    url: http://csgo-market-spring:3500
+    routes:
+      - name: market-urls-route
+        paths:
+          - /api/urls
+          - /api/run-script
+          - /api/resume
+          - /api/cancel
+        strip_path: false
+    plugins:
+      - name: key-auth
+      - name: cors
+        config:
+          origins: ["*"]
+          methods: ["GET", "POST", "OPTIONS"]
+          headers: ["Authorization", "Content-Type", "apikey"]
+          exposed_headers: ["Content-Type"]
+          credentials: true
+
+  - name: dispatcher-service
+    url: http://csgo-dispatcher:8092
+    routes:
+      - name: dispatcher-route
+        paths:
+          - /api/search
+        strip_path: false
+    plugins:
+      - name: key-auth
+      - name: cors
+        config:
+          origins: ["*"]
+          methods: ["GET", "POST", "OPTIONS"]
+          headers: ["Authorization", "Content-Type", "apikey"]
+          exposed_headers: ["Content-Type"]
+          credentials: true
+
+  - name: weapons-service
+    url: http://cs2-weapons:8081
+    routes:
+      - name: weapons-route
+        paths:
+          - /api/weapons
+        strip_path: false
+    plugins:
+      - name: key-auth
+      - name: cors
+        config:
+          origins: ["*"]
+          methods: ["GET", "POST", "OPTIONS"]
+          headers: ["Authorization", "Content-Type", "apikey"]
+          exposed_headers: ["Content-Type"]
+          credentials: true
+
+consumers:
+  - username: frontend-user
+    keyauth_credentials:
+      - key: "my-portfolio-api-key"

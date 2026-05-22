@@ -1,0 +1,16 @@
+server:
+  port: 3500
+
+spring:
+  application:
+    name: csgo-market-spring
+
+camel:
+  servlet:
+    mapping:
+      context-path: /api/*
+  component:
+    kafka:
+      brokers: kafka:9092
+  springboot:
+    main-run-controller: true
